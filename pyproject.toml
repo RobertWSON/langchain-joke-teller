@@ -1,0 +1,57 @@
+
+# pyproject.toml for LangChain Joke Teller
+
+
+# Defines project metadata (name, version, dependencies, and Python version)
+# Added dependencies on 7 Nov 2025
+
+# This pyproject.toml defines metadata and dependencies for the LangChain Joke Teller project.
+# It describes what project is (name, version, required Python) and what packages it needs.
+# TOML = "Tom’s Obvious, Minimal Language", a simple configuration format used by Python build tools.
+
+
+
+# Tells Python how to build your project into a distributable package (a .whl or “wheel” file).
+# Even though I am not publishing this project, adding this section prevents errors if 
+# "uv build" or "pip install ." commands are run.
+[build-system]
+
+# Hatchling is a lightwight backend build responsible for converting source code into a 
+# standard Python package format.
+# Means install hatchling before building.
+requires = ["hatchling"]
+
+# Means use hatchling to perform build on back-end (server)
+build-backend = "hatchling.build"
+
+
+[project]
+name = "langchain-joke-teller"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+
+# Added below dependencies on 7th Nov 2025
+# - streamlit (optional)
+
+dependencies = [
+    "langchain",
+    "langchain-google-genai",
+    "python-dotenv",
+
+    # grpcio is Google's high-performance RPC library used by LangChain's Gemini integration.
+    # Google search "grpcio" and see https://pypi.org/project/grpcio/ 
+    # and https://github.com/grpc/grpc/tree/master/src/python/grpcio for details.
+    "grpcio==1.59.3"  # Compatible prebuilt wheel for macOS 10.14.6 (Mojave) added Sunday 9th Nov 2025
+]
+
+
+# Important: Add this section below, to fix package build issues
+# This explicitly tells Hatchling to include all Python files in current directory (".")
+# when building package. 
+# This is not needed for running main.py, but as some minimal setups may accidentally skip
+# code during build, it is a safeguard. 
+# It is good practice if a project may ever be packaged or distributed
+[tool.hatch.build.targets.wheel]
+packages = ["."]

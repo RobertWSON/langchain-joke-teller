@@ -1,0 +1,53 @@
+# Python configuration folders to be ignored
+
+# All these entries ensure that only my actual code (such as main.py, pyproject.toml, etc.) 
+# get pushed to GitHub.
+# See reference from https://github.com/github/gitignore/blob/main/Python.gitignore 
+
+# __pycache__/ in docs Google search https://towardsdatascience.com/pycache-python-991424aabad8/
+# and https://realpython.com/python-pycache/
+# Best from __pycache__/ google search https://docs.kanaries.net/topics/Python/pycache
+# Folder where Python stores compiled .pyc bytecode files and should be ignored because 
+# they are machine-generated and not part of my source code.
+__pycache__/
+
+# what is *.py[cod] google search 
+# https://www.tutorialspoint.com/what-do-the-python-file-extensions-pyc-pyd-pyo-stand-for
+# Compiled or optimized code that matches .pyc, .pyo and .pyd files. They should be ignored 
+# because they are automatically generated.
+*.py[cod]
+
+# what is *$py.class google search
+# These are Java-style class compiled files that Jython produces (instead of .pyc). 
+# They show up if someone runs code under Jython, which is rarely used.
+# Spy.class is ignored because they are not needed for version control.
+*$py.class
+
+# difference between .venv/ and venv/ google search
+# https://medium.com/@sukul.teradata/understanding-python-virtual-environments-using-venv-and-virtual
+# env-283f37d24b13, https://code.visualstudio.com/docs/python/environments and 
+# https://discuss.python.org/t/is-there-a-difference-between-classic-venv-and-uvs-venv/85800
+# Two common names for virtual environment folders, so ignoring them prevents committing
+# all of virtual environment setup. 
+.venv/
+venv/
+
+
+# Ignore Environment variables
+# Google search what is .env
+# These contain sensitive variables such as API keys, so ignoring them is essential for security
+# as it keeps keys secret. 
+.env
+
+# IDE specific files
+# What is .idea folder google search
+# Youtube video https://www.youtube.com/watch?v=YYAKz6SqDfw 
+# Youtube Video title "What is the `.idea` Folder and What Does it Do in IntelliJ and Android Studio?"
+# .idea is a Folder used by JetBrains IDEs such as PyCharm.
+# .idea is Ignored because IDE metadata is only relevant to local setup.
+.idea/
+
+# Google search what is .vscode folder
+# Folder used by Visual Studio Code and it is ignored because it stores workspace settings
+# and not source code.  
+.vscode/
